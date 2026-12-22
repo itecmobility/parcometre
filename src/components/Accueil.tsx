@@ -1,13 +1,33 @@
+import { useRef } from 'react'
+
 interface Props {
   onOuvrirSection5: () => void
   onOuvrirSection3: () => void
+  onOuvrirActivite: () => void
 }
 
-export function Accueil({ onOuvrirSection5, onOuvrirSection3 }: Props) {
+const TAPS_REQUIS = 5
+const DELAI_RESET_MS = 2000
+
+export function Accueil({ onOuvrirSection5, onOuvrirSection3, onOuvrirActivite }: Props) {
+  const compteur = useRef(0)
+  const dernierTap = useRef(0)
+
+  function handleTapTitre() {
+    const maintenant = Date.now()
+    if (maintenant - dernierTap.current > DELAI_RESET_MS) compteur.current = 0
+    dernierTap.current = maintenant
+    compteur.current += 1
+    if (compteur.current >= TAPS_REQUIS) {
+      compteur.current = 0
+      onOuvrirActivite()
+    }
+  }
+
   return (
     <div className="accueil">
       <header className="accueil-header">
-        <h1>Parcomètre</h1>
+        <h1 onClick={handleTapTitre}>Parcomètre</h1>
         <p>ITEC ETUDES — choisissez le type de relevé</p>
       </header>
 
@@ -15,7 +35,7 @@ export function Accueil({ onOuvrirSection5, onOuvrirSection3 }: Props) {
         <button type="button" className="section-card section-card-active" onClick={onOuvrirSection3}>
           <span className="section-badge section-badge-ok">Disponible</span>
           <h2>Relevé à pied par tronçon</h2>
-          <p>Section 3 — relevé de l'offre de stationnement par tronçon, suivi des plaques passage par passage.</p>
+          <p>Section 3 — inventaire rapide de l'offre de stationnement par tronçon, export Excel prêt à remplir.</p>
         </button>
 
         <button type="button" className="section-card section-card-active" onClick={onOuvrirSection5}>

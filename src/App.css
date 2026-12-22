@@ -453,6 +453,96 @@
   font-size: 14px;
 }
 
+.accueil-header h1 {
+  cursor: default;
+  user-select: none;
+}
+
+.activite-jour {
+  margin-bottom: 20px;
+}
+
+.activite-jour-entete {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.activite-jour-entete strong {
+  font-size: 15px;
+}
+
+.activite-jour-entete span {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.activite-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activite-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+
+.activite-badge {
+  flex: 0 0 auto;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.activite-badge-troncon {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+}
+
+.activite-badge-aire {
+  background: rgba(192, 132, 252, 0.15);
+  color: #c084fc;
+}
+
+.activite-texte {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.activite-texte strong {
+  font-size: 13px;
+}
+
+.activite-texte span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.activite-detail {
+  opacity: 0.8;
+}
+
+.activite-heure {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
 .photo-grid {
   display: flex;
   flex-wrap: wrap;
