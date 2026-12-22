@@ -33,7 +33,7 @@ function App() {
   }
 
   async function handleDelete(id: string) {
-    if (!confirm('Supprimer cette fiche ?')) return
+    if (!confirm('Supprimer cette place ?')) return
     const aire = await db.airesLivraison.get(id)
     if (aire) for (const photoId of aire.photoIds) await db.photos.delete(photoId)
     await db.airesLivraison.delete(id)
@@ -102,7 +102,7 @@ function App() {
           className="btn-primary"
           onClick={() => setVue({ page: 'formulaire', releve, aire: creerAireLivraisonVide(releve.id) })}
         >
-          + Nouvelle fiche
+          + Nouvelle place
         </button>
       </header>
 
@@ -132,7 +132,7 @@ function App() {
             </button>
           </li>
         ))}
-        {aires?.length === 0 && <li className="fiche-empty">Aucune fiche enregistrée pour ce relevé.</li>}
+        {aires?.length === 0 && <li className="fiche-empty">Aucune place enregistrée pour ce relevé.</li>}
       </ul>
     </div>
   )

@@ -27,7 +27,7 @@ export function ReleveList({ onOuvrirReleve, onRetour }: Props) {
 
   async function handleDelete(id: string, e: MouseEvent) {
     e.stopPropagation()
-    if (!confirm('Supprimer ce relevé et toutes ses fiches ?')) return
+    if (!confirm('Supprimer ce relevé et toutes ses places ?')) return
     const aires = await db.airesLivraison.where('releveId').equals(id).toArray()
     for (const aire of aires) {
       for (const photoId of aire.photoIds) await db.photos.delete(photoId)
@@ -66,7 +66,7 @@ export function ReleveList({ onOuvrirReleve, onRetour }: Props) {
               <strong>{releve.nom}</strong>
               <span>{releve.zone || 'Zone non précisée'}</span>
               <span className="fiche-type">
-                {comptesParReleve?.[releve.id] ?? 0} fiche(s) · {new Date(releve.createdAt).toLocaleDateString('fr-FR')}
+                {comptesParReleve?.[releve.id] ?? 0} place(s) · {new Date(releve.createdAt).toLocaleDateString('fr-FR')}
               </span>
             </button>
             <button className="fiche-delete" onClick={(e) => handleDelete(releve.id, e)} aria-label="Supprimer">

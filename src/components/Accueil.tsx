@@ -14,7 +14,7 @@ export function Accueil({ onOuvrirSection5 }: Props) {
         <button type="button" className="section-card section-card-active" onClick={onOuvrirSection5}>
           <span className="section-badge section-badge-ok">Disponible</span>
           <h2>Aires de livraison</h2>
-          <p>Section 5 — fiche descriptive complète par aire : dimensions, réglementation, signalisation, accessibilité et photos.</p>
+          <p>Section 5 — une place par aire, décrite en détail : dimensions, réglementation, signalisation, accessibilité et photos.</p>
         </button>
 
         <div className="section-card section-card-disabled">

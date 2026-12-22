@@ -43,7 +43,7 @@ export async function exportAiresLivraisonPdf(aires: AireLivraison[], releve: Re
     }
 
     content.push(
-      { text: `Fiche ${index + 1} — Tronçon ${aire.tronconNumero || '—'}`, style: 'fiche', pageBreak: index === 0 ? undefined : 'before' },
+      { text: `Place ${index + 1} — Tronçon ${aire.tronconNumero || '—'}`, style: 'fiche', pageBreak: index === 0 ? undefined : 'before' },
       {
         columns: [
           {

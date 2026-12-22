@@ -42,7 +42,7 @@ export function AireLivraisonForm({ initial, onSave, onCancel }: Props) {
 
   return (
     <form className="aire-form" onSubmit={handleSubmit}>
-      <h2>Fiche aire de livraison</h2>
+      <h2>Place de livraison</h2>
 
       <fieldset>
         <legend>Localisation</legend>
@@ -69,6 +69,9 @@ export function AireLivraisonForm({ initial, onSave, onCancel }: Props) {
               </option>
             ))}
           </select>
+          <span className="field-hint">
+            Basé sur la numérotation des adresses (pair/impair), pas sur le sens de circulation.
+          </span>
         </label>
         <label>
           Adresse la plus proche
@@ -321,7 +324,7 @@ export function AireLivraisonForm({ initial, onSave, onCancel }: Props) {
           Annuler
         </button>
         <button type="submit" className="btn-primary">
-          Enregistrer la fiche
+          Enregistrer la place
         </button>
       </div>
     </form>
