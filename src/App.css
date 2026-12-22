@@ -4,6 +4,129 @@
   padding: 16px 16px 64px;
 }
 
+.accueil {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+.accueil-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.accueil-header h1 {
+  font-size: 28px;
+  margin: 0 0 6px;
+}
+
+.accueil-header p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.section-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-card {
+  text-align: left;
+  background: var(--card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+}
+
+.section-card-active {
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+
+.section-card-active:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent);
+}
+
+.section-card-disabled {
+  opacity: 0.6;
+}
+
+.section-card h2 {
+  font-size: 19px;
+  margin: 0;
+}
+
+.section-card p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.section-badge {
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+
+.section-badge-ok {
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+}
+
+.section-badge-wip {
+  background: rgba(148, 163, 184, 0.15);
+  color: var(--muted);
+}
+
+.btn-retour {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 13px;
+  padding: 0;
+  margin-bottom: 8px;
+}
+
+.releve-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 480px;
+  margin: 48px auto;
+}
+
+.releve-form h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+.releve-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.releve-form input {
+  background: #0f172a;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 12px 14px;
+  color: var(--text);
+  font-size: 15px;
+}
+
 .app-header {
   display: flex;
   align-items: flex-start;

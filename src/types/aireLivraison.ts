@@ -56,6 +56,7 @@ export interface PhotoCapture {
 
 export interface AireLivraison {
   id: string
+  releveId: string
   createdAt: string
   updatedAt: string
 
@@ -110,10 +111,11 @@ export interface AireLivraison {
   photoIds: string[]
 }
 
-export function creerAireLivraisonVide(): AireLivraison {
+export function creerAireLivraisonVide(releveId: string): AireLivraison {
   const now = new Date().toISOString()
   return {
     id: crypto.randomUUID(),
+    releveId,
     createdAt: now,
     updatedAt: now,
     latitude: null,

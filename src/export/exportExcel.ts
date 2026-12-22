@@ -8,6 +8,8 @@ import {
   TYPE_AIRE_LABELS,
   type AireLivraison,
 } from '../types/aireLivraison'
+import type { Releve } from '../types/releve'
+import { slugify } from './slugify'
 
 async function blobToBase64(blob: Blob): Promise<string> {
   const buffer = await blob.arrayBuffer()
@@ -17,7 +19,7 @@ async function blobToBase64(blob: Blob): Promise<string> {
   return btoa(binary)
 }
 
-export async function exportAiresLivraisonExcel(aires: AireLivraison[]): Promise<void> {
+export async function exportAiresLivraisonExcel(aires: AireLivraison[], releve: Releve): Promise<void> {
   const workbook = new ExcelJS.Workbook()
   workbook.creator = 'Parcomètre - ITEC ETUDES'
   const sheet = workbook.addWorksheet('Aires de livraison')
@@ -56,6 +58,10 @@ export async function exportAiresLivraisonExcel(aires: AireLivraison[]): Promise
     { header: 'Photos', key: 'photos', width: 24 },
   ]
   sheet.getRow(1).font = { bold: true }
+
+  sheet.spliceRows(1, 0, [], [])
+  sheet.getCell('A1').value = `${releve.nom}${releve.zone ? ' — ' + releve.zone : ''}`
+  sheet.getCell('A1').font = { bold: true, size: 13 }
 
   const bool = (v: boolean) => (v ? 'Oui' : 'Non')
 
@@ -129,7 +135,7 @@ export async function exportAiresLivraisonExcel(aires: AireLivraison[]): Promise
   const blob = new Blob([buffer], {
     type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   })
-  downloadBlob(blob, `aires-livraison-${new Date().toISOString().slice(0, 10)}.xlsx`)
+  downloadBlob(blob, `${slugify(releve.nom)}-${new Date().toISOString().slice(0, 10)}.xlsx`)
 }
 
 function downloadBlob(blob: Blob, filename: string) {

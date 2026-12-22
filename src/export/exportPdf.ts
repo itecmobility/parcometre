@@ -10,6 +10,8 @@ import {
   TYPE_AIRE_LABELS,
   type AireLivraison,
 } from '../types/aireLivraison'
+import type { Releve } from '../types/releve'
+import { slugify } from './slugify'
 
 ;(pdfMake as unknown as { vfs: unknown }).vfs = (pdfFonts as unknown as { vfs: unknown }).vfs
 
@@ -24,10 +26,10 @@ async function blobToDataUrl(blob: Blob): Promise<string> {
 
 const bool = (v: boolean) => (v ? 'Oui' : 'Non')
 
-export async function exportAiresLivraisonPdf(aires: AireLivraison[]): Promise<void> {
+export async function exportAiresLivraisonPdf(aires: AireLivraison[], releve: Releve): Promise<void> {
   const content: Content[] = [
-    { text: 'Fiches aires de livraison', style: 'titre' },
-    { text: 'ITEC ETUDES — Parcomètre', style: 'sousTitre' },
+    { text: releve.nom, style: 'titre' },
+    { text: releve.zone || 'ITEC ETUDES — Parcomètre', style: 'sousTitre' },
     { text: `Généré le ${new Date().toLocaleString('fr-FR')}`, style: 'meta', margin: [0, 0, 0, 16] },
   ]
 
@@ -112,5 +114,5 @@ export async function exportAiresLivraisonPdf(aires: AireLivraison[]): Promise<v
     defaultStyle: { fontSize: 9 },
   }
 
-  pdfMake.createPdf(docDefinition).download(`aires-livraison-${new Date().toISOString().slice(0, 10)}.pdf`)
+  pdfMake.createPdf(docDefinition).download(`${slugify(releve.nom)}-${new Date().toISOString().slice(0, 10)}.pdf`)
 }
