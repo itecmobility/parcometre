@@ -37,6 +37,12 @@ export function TronconForm({ initial, onSave, onCancel }: Props) {
     setGroupes(groupes.filter((_, i) => i !== index))
   }
 
+  function marquerSansOffre() {
+    setGroupes([{ code: '0', quantite: 1 }])
+    setQuantite('')
+    setCodeChoisi('')
+  }
+
   function handleSubmit(e: FormEvent) {
     e.preventDefault()
     if (!nom.trim() || groupes.length === 0) return
@@ -102,6 +108,10 @@ export function TronconForm({ initial, onSave, onCancel }: Props) {
           </button>
         </div>
       </label>
+
+      <button type="button" className="btn-lien" onClick={marquerSansOffre}>
+        Ce tronçon n'a aucune offre de stationnement
+      </button>
 
       {groupes.length > 0 && (
         <div className="groupes-liste">
