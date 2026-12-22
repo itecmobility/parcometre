@@ -1,86 +1,13 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Parcomètre</title>
-<style>
-  :root {
-    --bg: #0f172a;
-    --card: #1e293b;
-    --accent: #38bdf8;
-    --text: #e2e8f0;
-    --muted: #94a3b8;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-  }
-  .card {
-    background: var(--card);
-    border-radius: 16px;
-    padding: 48px;
-    max-width: 560px;
-    width: 100%;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-    border: 1px solid rgba(255,255,255,0.06);
-  }
-  .badge {
-    display: inline-block;
-    background: rgba(56, 189, 248, 0.12);
-    color: var(--accent);
-    font-size: 13px;
-    font-weight: 600;
-    padding: 6px 14px;
-    border-radius: 999px;
-    margin-bottom: 20px;
-    letter-spacing: 0.02em;
-  }
-  h1 {
-    font-size: 28px;
-    margin-bottom: 12px;
-    letter-spacing: -0.01em;
-  }
-  p {
-    color: var(--muted);
-    line-height: 1.6;
-    margin-bottom: 8px;
-  }
-  .status {
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 1px solid rgba(255,255,255,0.08);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--muted);
-  }
-  .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: var(--accent);
-  }
-</style>
-</head>
-<body>
-  <div class="card">
-    <span class="badge">EN DÉVELOPPEMENT</span>
-    <h1>Parcomètre</h1>
-    <p>Application web de relevé d'offre de stationnement pour les équipes terrain.</p>
-    <p>Cette page sera mise à jour au fil de l'avancement du projet.</p>
-    <div class="status">
-      <span class="dot"></span>
-      <span>Dépôt initialisé — développement à venir</span>
-    </div>
-  </div>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Parcomètre</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
