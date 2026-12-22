@@ -2,6 +2,7 @@ import ExcelJS from 'exceljs'
 import type { EnqueteTroncon } from '../types/section3/enqueteTroncon'
 import { formatHeure } from '../types/section3/enqueteTroncon'
 import { comparerTroncons, deplierPlaces, type Troncon } from '../types/section3/troncon'
+import { natureCode } from '../types/section3/codesOffre'
 import { slugify } from './slugify'
 
 function nomFeuilleValide(nom: string, dejaUtilises: Set<string>): string {
@@ -46,7 +47,7 @@ export async function exportEnqueteTronconExcel(
           troncon: troncon.nom,
           numero: place.numero,
           offre: place.code,
-          observation: '',
+          observation: natureCode(place.code),
         }
         for (const heure of passages) ligne[heure] = ''
         sheet.addRow(ligne)

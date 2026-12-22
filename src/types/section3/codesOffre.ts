@@ -37,6 +37,10 @@ export function libelleCode(code: string): string {
   return entry ? `${entry.code} — ${entry.label}` : code
 }
 
+export function natureCode(code: string): string {
+  return CODES_OFFRE.find((c) => c.code === code)?.label ?? code
+}
+
 export function categorieCode(code: string): 'interdit' | 'autorise' | null {
   return CODES_OFFRE.find((c) => c.code === code)?.categorie ?? null
 }
