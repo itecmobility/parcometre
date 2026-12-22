@@ -28,7 +28,7 @@ export function Accueil({ onOuvrirSection5, onOuvrirSection3, onOuvrirActivite }
     <div className="accueil">
       <header className="accueil-header">
         <h1 onClick={handleTapTitre}>Parcomètre</h1>
-        <p>ITEC ETUDES — choisissez le type de relevé</p>
+        <p>Itecmobility — choisissez le type de relevé</p>
       </header>
 
       <div className="section-cards">

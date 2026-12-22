@@ -26,13 +26,15 @@ export function TronconList({ enquete, onRetour }: Props) {
   const totalGeneral = tronconsTries.reduce((s, t) => s + totalPlaces(t), 0)
 
   async function handleSave(troncon: Troncon) {
-    let position = { latitude: troncon.latitude ?? null, longitude: troncon.longitude ?? null }
-    if (position.latitude === null) {
-      const captee = await capturerPositionSilencieuse()
-      if (captee) position = captee
-    }
-    await db.troncons.put({ ...troncon, ...position, updatedAt: new Date().toISOString() })
+    const nouveau = { ...troncon, updatedAt: new Date().toISOString() }
+    await db.troncons.put(nouveau)
     setPanneau('liste')
+
+    if (nouveau.latitude == null) {
+      capturerPositionSilencieuse().then((position) => {
+        if (position) db.troncons.update(nouveau.id, position)
+      })
+    }
   }
 
   async function handleDelete(id: string, e: MouseEvent) {
