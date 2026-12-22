@@ -2,6 +2,7 @@ import { useState, type MouseEvent } from 'react'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../../db/database'
 import { creerEnqueteTronconVide, type EnqueteTroncon } from '../../types/section3/enqueteTroncon'
+import { totalPlaces } from '../../types/section3/troncon'
 import { EnqueteForm } from './EnqueteForm'
 
 interface Props {
@@ -13,9 +14,9 @@ export function EnqueteList({ onOuvrirEnquete, onRetour }: Props) {
   const [creationEnCours, setCreationEnCours] = useState(false)
   const enquetes = useLiveQuery(() => db.enquetesTroncon.orderBy('createdAt').reverse().toArray(), [])
   const comptesParEnquete = useLiveQuery(async () => {
-    const places = await db.placesStationnement.toArray()
+    const troncons = await db.troncons.toArray()
     const compteur: Record<string, number> = {}
-    for (const place of places) compteur[place.enqueteId] = (compteur[place.enqueteId] ?? 0) + 1
+    for (const troncon of troncons) compteur[troncon.enqueteId] = (compteur[troncon.enqueteId] ?? 0) + totalPlaces(troncon)
     return compteur
   }, [])
 
@@ -27,12 +28,8 @@ export function EnqueteList({ onOuvrirEnquete, onRetour }: Props) {
 
   async function handleDelete(id: string, e: MouseEvent) {
     e.stopPropagation()
-    if (!confirm('Supprimer cette enquête et toutes ses données (places, passages) ?')) return
-    const places = await db.placesStationnement.where('enqueteId').equals(id).toArray()
-    const placeIds = places.map((p) => p.id)
-    await db.passagesPlace.where('placeId').anyOf(placeIds).delete()
-    await db.placesStationnement.where('enqueteId').equals(id).delete()
-    await db.joursEnquete.where('enqueteId').equals(id).delete()
+    if (!confirm('Supprimer cette enquête et tous ses tronçons ?')) return
+    await db.troncons.where('enqueteId').equals(id).delete()
     await db.enquetesTroncon.delete(id)
   }
 
