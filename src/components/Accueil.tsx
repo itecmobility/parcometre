@@ -1,8 +1,9 @@
 interface Props {
   onOuvrirSection5: () => void
+  onOuvrirSection3: () => void
 }
 
-export function Accueil({ onOuvrirSection5 }: Props) {
+export function Accueil({ onOuvrirSection5, onOuvrirSection3 }: Props) {
   return (
     <div className="accueil">
       <header className="accueil-header">
@@ -11,17 +12,17 @@ export function Accueil({ onOuvrirSection5 }: Props) {
       </header>
 
       <div className="section-cards">
+        <button type="button" className="section-card section-card-active" onClick={onOuvrirSection3}>
+          <span className="section-badge section-badge-ok">Disponible</span>
+          <h2>Relevé à pied par tronçon</h2>
+          <p>Section 3 — relevé de l'offre de stationnement par tronçon, suivi des plaques passage par passage.</p>
+        </button>
+
         <button type="button" className="section-card section-card-active" onClick={onOuvrirSection5}>
           <span className="section-badge section-badge-ok">Disponible</span>
           <h2>Aires de livraison</h2>
           <p>Section 5 — une place par aire, décrite en détail : dimensions, réglementation, signalisation, accessibilité et photos.</p>
         </button>
-
-        <div className="section-card section-card-disabled">
-          <span className="section-badge section-badge-wip">En cours de développement</span>
-          <h2>Relevé à pied par tronçon</h2>
-          <p>Section 3 — relevé exhaustif de l'offre de stationnement par tronçon, rue par rue.</p>
-        </div>
       </div>
     </div>
   )
