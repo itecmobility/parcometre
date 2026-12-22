@@ -8,6 +8,8 @@ export interface Troncon {
   enqueteId: string
   nom: string
   groupes: GroupePlaces[]
+  latitude: number | null
+  longitude: number | null
   createdAt: string
   updatedAt: string
 }
@@ -19,6 +21,8 @@ export function creerTronconVide(enqueteId: string): Troncon {
     enqueteId,
     nom: '',
     groupes: [],
+    latitude: null,
+    longitude: null,
     createdAt: now,
     updatedAt: now,
   }

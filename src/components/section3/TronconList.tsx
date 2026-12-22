@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../../db/database'
 import type { EnqueteTroncon } from '../../types/section3/enqueteTroncon'
 import { comparerTroncons, creerTronconVide, totalPlaces, type Troncon } from '../../types/section3/troncon'
+import { capturerPositionSilencieuse } from '../../utils/capturerPositionSilencieuse'
 import { TronconForm } from './TronconForm'
 import { ExportDialog } from './ExportDialog'
 
@@ -25,7 +26,12 @@ export function TronconList({ enquete, onRetour }: Props) {
   const totalGeneral = tronconsTries.reduce((s, t) => s + totalPlaces(t), 0)
 
   async function handleSave(troncon: Troncon) {
-    await db.troncons.put({ ...troncon, updatedAt: new Date().toISOString() })
+    let position = { latitude: troncon.latitude ?? null, longitude: troncon.longitude ?? null }
+    if (position.latitude === null) {
+      const captee = await capturerPositionSilencieuse()
+      if (captee) position = captee
+    }
+    await db.troncons.put({ ...troncon, ...position, updatedAt: new Date().toISOString() })
     setPanneau('liste')
   }
 

@@ -40,13 +40,17 @@ export function ActiviteLog({ onRetour }: Props) {
     const evTroncons: Evenement[] = (troncons ?? []).map((troncon) => {
       const enquete = enqueteParId.get(troncon.enqueteId)
       const nbPlaces = troncon.groupes.reduce((s, g) => s + g.quantite, 0)
+      const gps =
+        troncon.latitude != null && troncon.longitude != null
+          ? `GPS ${troncon.latitude.toFixed(5)}, ${troncon.longitude.toFixed(5)}`
+          : 'pas de GPS'
       return {
         id: troncon.id,
         type: 'troncon',
         label: `Tronçon ${troncon.nom}`,
         contexte: enquete ? `${enquete.nom}${enquete.zone ? ' — ' + enquete.zone : ''}` : 'Enquête supprimée',
         createdAt: troncon.createdAt,
-        detail: `${nbPlaces} place(s) · ${troncon.groupes.length} groupe(s)`,
+        detail: `${nbPlaces} place(s) · ${troncon.groupes.length} groupe(s) · ${gps}`,
       }
     })
 
